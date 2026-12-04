@@ -109,12 +109,12 @@ function showSignIn(msg = '') {
   $('#who').textContent = '';
   let email = '';
   const emailIn = el('input', { type: 'email', placeholder: 'Email', autocomplete: 'email', required: true });
-  const codeIn = el('input', { inputmode: 'numeric', placeholder: '6-digit code', autocomplete: 'one-time-code', maxlength: '6' });
+  const codeIn = el('input', { inputmode: 'numeric', placeholder: 'Code from the email', autocomplete: 'one-time-code', maxlength: '12' });
   const status = note(msg);
   const codeForm = el('form', { class: 'stack hidden', onsubmit: async (e) => {
     e.preventDefault();
     status.textContent = 'Checking…';
-    const { error } = await sb.auth.verifyOtp({ email, token: codeIn.value.trim(), type: 'email' });
+    const { error } = await sb.auth.verifyOtp({ email, token: codeIn.value.replace(/\s/g, ''), type: 'email' });
     if (error) status.textContent = error.message;
   } }, codeIn, el('button', { type: 'submit' }, 'Sign in'));
   const emailForm = el('form', { class: 'stack', onsubmit: async (e) => {
