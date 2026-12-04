@@ -37,3 +37,4 @@ tr.bad td:first-child { border-left:3px solid var(--bad); }
 .drop { border:2px dashed var(--line); border-radius:10px; padding:24px; text-align:center; color:var(--dim); margin:12px 0; }
 .drop.over { border-color:var(--tan); color:var(--tan); }
 .file { padding:8px 0; border-bottom:1px solid var(--line); } .file ul { margin:4px 0 0 18px; color:var(--dim); font-size:13px; }
+button.secondary { width:100%; margin:4px 0; }

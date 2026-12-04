@@ -131,10 +131,14 @@ function showSignIn(msg = '') {
     const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
     if (error) status.textContent = error.message;
   } }, 'Sign in with Google');
+  const apple = el('button', { class: 'secondary', onclick: async () => {
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo: location.origin + location.pathname } });
+    if (error) status.textContent = error.message;
+  } }, 'Sign in with Apple');
   setMain(el('section', { class: 'card narrow' },
     el('h2', {}, 'Sign in'),
     note('Use the same account as FlightBoard or StandsBoard. New accounts are made in the app.'),
-    emailForm, codeForm, el('div', { class: 'or' }, 'or'), google, status,
+    emailForm, codeForm, el('div', { class: 'or' }, 'or'), apple, google, status,
     el('p', { class: 'warn' }, 'Government computers may block this site. Check with your S6/security office before using CAFRS reports on a commercial service, even encrypted.')));
 }
 
