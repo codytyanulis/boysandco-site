@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boys and Co. LLC | Website design and development · FlightBoard Log and StandsBoard</title>
 <meta name="description" content="Boys and Co. designs and hand-codes custom websites for small businesses, and makes FlightBoard Log and StandsBoard, apps for Army aviators and their instructors.">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:title" content="Boys and Co. | App and web design">
+<meta property="og:image" content="https://boysandco.org/images/logo.png">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===== Colors: change --accent to re-theme the whole site ===== */
-:root{--bg:#0B0B0C;--panel:#18181B;--line:#2C2C30;--ink:#F2F2EE;--muted:#B4B4AE;--dim:#8E8E88;--accent:#C8F53B;--light:#F2F2EE;--dark:#0B0B0C;color-scheme:dark}
+:root{--bg:#0B0B0C;--panel:#18181B;--line:#2C2C30;--ink:#F2F2EE;--muted:#B4B4AE;--dim:#8E8E88;--accent:#F39200;--light:#F2F2EE;--dark:#0B0B0C;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -29,7 +34,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* Nav */
 nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:24px}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;text-decoration:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.logo img{display:block;height:36px;width:auto}
+.logo .wm{height:26px}
+footer img{display:block;width:min(280px,100%);height:auto;margin-bottom:12px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links .btn{min-height:44px;padding:10px 18px;font-size:15px}
 
@@ -95,7 +103,7 @@ footer{border-top:1px solid #222226;display:flex;flex-wrap:wrap;gap:16px;justify
 
 <div class="wrap">
 <nav aria-label="Main">
-  <a class="logo" href="#top">boys &amp; co.</a>
+  <a class="logo" href="#top" aria-label="Boys and Co. home"><img src="images/mark-light.png" alt="" width="41" height="36"><img class="wm" src="images/wordmark-light.png" alt="Boys and Co." width="144" height="26"></a>
   <div class="links">
     <a class="pill" href="#work">Work</a>
     <a class="pill" href="#services">Services</a>
@@ -181,7 +189,7 @@ footer{border-top:1px solid #222226;display:flex;flex-wrap:wrap;gap:16px;justify
 </main>
 
 <footer class="wrap">
-  <span>© 2026 Boys and Co. LLC, an Oklahoma limited liability company.<br>FlightBoard Log and StandsBoard are not official U.S. Army products.</span>
+  <span><img src="images/logo-light.png" alt="Boys and Co. App and Web Design" width="280" height="53">© 2026 Boys and Co. LLC, an Oklahoma limited liability company.<br>FlightBoard Log and StandsBoard are not official U.S. Army products.</span>
   <span><a href="/privacy">Privacy Policy</a> · <a href="https://boardssuite.com/terms">Terms of Use</a> · <a href="https://boardssuite.com/support">Support</a></span>
 </footer>
 
