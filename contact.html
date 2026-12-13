@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project | Boys and Co.</title>
+<meta name="description" content="Start a website project with Boys and Co. Email info@boysandco.org.">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:title" content="Boys and Co. | App and web design">
+<meta property="og:image" content="https://boysandco.org/images/logo.png">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="logo" href="/" aria-label="Boys and Co. home"><img src="/images/mark-light.png" alt="" width="41" height="36"><img class="wm" src="/images/wordmark-light.png" alt="Boys and Co." width="144" height="26"></a>
+  <div class="links">
+    <a class="pill" href="/work">Work</a>
+    <a class="pill" href="/services">Services</a>
+    <a class="pill" href="/apps">Apps</a>
+    <a class="btn" href="/contact" aria-current="page">Start a project</a>
+  </div>
+</nav>
+</div>
+
+<header class="wrap pagehead">
+  <h1>Start a <span>project.</span></h1>
+  <p>Fill this out and it comes straight to us. We'll get back to you to set up a free call.</p>
+</header>
+<main>
+<section class="wrap" style="padding-top:24px">
+  <form id="quote" class="qform" action="https://formsubmit.co/info@boysandco.org" method="POST" novalidate>
+    <input type="hidden" name="_subject" value="New website project from boysandco.org">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="two">
+      <label>Your name <em>*</em><input id="f-name" name="Name" type="text" autocomplete="name" required></label>
+      <label>Business name<input name="Business" type="text" autocomplete="organization"></label>
+    </div>
+    <div class="two">
+      <label>Email <em>*</em><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <fieldset>
+      <legend>How should we contact you?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Contact by" value="Email" checked> Email</label>
+        <label class="opt"><input type="radio" name="Contact by" value="Phone call"> Phone call</label>
+        <label class="opt"><input type="radio" name="Contact by" value="Text message"> Text message</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Do you already have a website? <em>*</em></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Has a website" value="Yes" required> Yes</label>
+        <label class="opt"><input type="radio" name="Has a website" value="No"> No, this would be my first</label>
+      </div>
+    </fieldset>
+    <label id="url-row" hidden>Current website address<input name="Current website" type="text" inputmode="url" placeholder="example.com"></label>
+    <label>What do you need?<textarea name="Project" rows="5" placeholder="What your business does, what the site should do (bookings, a shop, just information), sites you like, when you'd like it live."></textarea></label>
+    <button class="btn" type="submit">Send</button>
+    <p id="f-status" class="fstatus" role="status" aria-live="polite"></p>
+  </form>
+  <p class="fnote">Prefer email? Write to <a class="more" href="mailto:info@boysandco.org">info@boysandco.org</a>. Need help with FlightBoard Log or StandsBoard? Visit <a class="more" href="https://boardssuite.com/support">app support</a>.</p>
+</section>
+</main>
+<script>
+{
+  const f = document.getElementById('quote');
+  const st = document.getElementById('f-status');
+  const urlRow = document.getElementById('url-row');
+  f.addEventListener('change', e => {
+    if (e.target.name === 'Has a website') urlRow.hidden = e.target.value !== 'Yes';
+  });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const btn = f.querySelector('button');
+    btn.disabled = true; st.className = 'fstatus'; st.textContent = 'Sending…';
+    const data = Object.fromEntries(new FormData(f));
+    data._replyto = data.email;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/info@boysandco.org', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
+      f.reset(); urlRow.hidden = true;
+      st.className = 'fstatus ok';
+      st.textContent = 'Thanks! We got your details and will be in touch soon.';
+    } catch (err) {
+      st.className = 'fstatus err';
+      st.textContent = 'Sorry, that didn\'t send. Please email info@boysandco.org instead.';
+    } finally { btn.disabled = false; }
+  });
+}
+</script>
+<footer class="wrap">
+  <span><img src="/images/logo-light.png" alt="Boys and Co. App and Web Design" width="280" height="53">© 2026 Boys and Co. LLC, an Oklahoma limited liability company.<br>FlightBoard Log and StandsBoard are not official U.S. Army products.</span>
+  <span><a href="/privacy">Privacy Policy</a> · <a href="https://boardssuite.com/terms">Terms of Use</a> · <a href="https://boardssuite.com/support">Support</a></span>
+</footer>
+
+</body>
+</html>
