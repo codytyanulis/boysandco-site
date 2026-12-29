@@ -142,3 +142,4 @@ details p{margin-top:8px;color:var(--muted);max-width:680px}
 .fstatus.ok{color:var(--accent)}
 .fstatus.err{color:#FF8A80}
 .fnote{margin-top:24px;color:var(--muted);max-width:760px}
+.qform [hidden]{display:none}
