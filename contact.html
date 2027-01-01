@@ -34,10 +34,7 @@
 </header>
 <main>
 <section class="wrap" style="padding-top:24px">
-  <form id="quote" class="qform" action="https://formsubmit.co/info@boysandco.org" method="POST" novalidate>
-    <input type="hidden" name="_subject" value="New website project from boysandco.org">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <form id="quote" class="qform" action="mailto:info@boysandco.org" method="post" enctype="text/plain" novalidate>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="two">
       <label>Your name <em>*</em><input id="f-name" name="Name" type="text" autocomplete="name" required></label>
@@ -84,15 +81,14 @@
     const btn = f.querySelector('button');
     btn.disabled = true; st.className = 'fstatus'; st.textContent = 'Sending…';
     const data = Object.fromEntries(new FormData(f));
-    data._replyto = data.email;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/info@boysandco.org', {
+      const r = await fetch('https://ietmngulhidenyzhjuqj.supabase.co/functions/v1/site-contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
+      if (!r.ok || j.ok !== true) throw new Error(j.error || 'Send failed');
       f.reset(); urlRow.hidden = true;
       st.className = 'fstatus ok';
       st.textContent = 'Thanks! We got your details and will be in touch soon.';
